@@ -124,3 +124,13 @@ A Python program that applies numerically stable softmax independently to each r
 ```text
 python programs/011_row_softmax/main.py
 ```
+
+## Day 12: GPU layer normalization
+
+A Python program that normalizes each matrix row using its mean and population variance in CuPy, without affine scaling or bias. Epsilon prevents division by zero for constant rows. It compares against NumPy and includes checks for row means, expected variances, constant rows, single-feature inputs, and row-offset invariance. Inputs are nonempty, finite 2D floating-point arrays.
+
+[View the program](programs/012_layer_normalization/main.py).
+
+```text
+python programs/012_layer_normalization/main.py
+```
