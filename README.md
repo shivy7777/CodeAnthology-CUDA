@@ -134,3 +134,13 @@ A Python program that normalizes each matrix row using its mean and population v
 ```text
 python programs/012_layer_normalization/main.py
 ```
+
+## Day 13: GPU RMS normalization
+
+A Python program that divides each matrix row by the square root of its mean squared value plus epsilon using CuPy, with unit gain and no bias. Unlike layer normalization, it does not subtract the mean. It compares against NumPy and includes checks for expected RMS, zero rows, constant rows, known values, single-feature inputs, and sign symmetry. The demonstration uses finite float64 inputs of moderate magnitude to avoid overflow when squaring.
+
+[View the program](programs/013_rms_normalization/main.py).
+
+```text
+python programs/013_rms_normalization/main.py
+```
