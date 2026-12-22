@@ -144,3 +144,13 @@ A Python program that divides each matrix row by the square root of its mean squ
 ```text
 python programs/013_rms_normalization/main.py
 ```
+
+## Day 14: GPU scaled dot-product attention
+
+A Python program that computes single-head attention as `softmax(Q @ K.T / sqrt(d)) @ V` using CuPy. It combines matrix multiplication, scaling, row-wise softmax, and weighted sums, compares against a NumPy reference, and includes checks for probability sums, zero-query uniform attention, and single-key inputs. The demonstration uses finite float64 inputs of moderate magnitude. It materializes the full score matrix and does not include masking, dropout, or multiple heads.
+
+[View the program](programs/014_scaled_dot_product_attention/main.py).
+
+```text
+python programs/014_scaled_dot_product_attention/main.py
+```
