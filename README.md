@@ -154,3 +154,13 @@ A Python program that computes single-head attention as `softmax(Q @ K.T / sqrt(
 ```text
 python programs/014_scaled_dot_product_attention/main.py
 ```
+
+## Day 15: GPU causal attention
+
+A Python program that adds an inclusive causal mask to single-head scaled dot-product attention using CuPy. Each query can attend only to its own position and earlier positions. It compares against a NumPy prefix reference and checks masked probabilities, row sums, isolation from future keys and values, prefix means for zero queries, and a single-token input. The demonstration uses finite float64 inputs of moderate magnitude with equal sequence lengths. It materializes the full score matrix and does not include dropout, multiple heads, or KV caching.
+
+[View the program](programs/015_causal_attention/main.py).
+
+```text
+python programs/015_causal_attention/main.py
+```
