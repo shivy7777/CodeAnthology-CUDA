@@ -164,3 +164,13 @@ A Python program that adds an inclusive causal mask to single-head scaled dot-pr
 ```text
 python programs/015_causal_attention/main.py
 ```
+
+## Day 16: GPU multi-head causal attention
+
+A Python program that splits preprojected query, key, and value matrices into heads, applies causal scaled dot-product attention using CuPy batched matrix multiplication, and concatenates the head outputs. It compares against a NumPy reference and includes checks for masked probabilities, row sums, future isolation, head independence, one head, and one token. The demonstration uses finite float64 inputs of moderate magnitude. It materializes full attention matrices and does not include learned Q/K/V or output projections, dropout, KV caching, or a batch dimension.
+
+[View the program](programs/016_multi_head_attention/main.py).
+
+```text
+python programs/016_multi_head_attention/main.py
+```
