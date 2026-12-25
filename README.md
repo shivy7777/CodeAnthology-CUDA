@@ -184,3 +184,13 @@ A Python program that decodes one token at a time using a preallocated CuPy key/
 ```text
 python programs/017_kv_cache_attention/main.py
 ```
+
+## Day 18: GPU grouped-query attention
+
+A Python program that shares key/value heads across groups of query heads using CuPy broadcasting and causal attention. It compares against a NumPy reference and includes checks for group mapping, masked probabilities, row sums, future isolation, one shared KV head, equal query/KV head counts, and one token. Inputs are preprojected arrays shaped `(heads, sequence, head_dim)` with query heads divisible by KV heads. The demonstration uses finite float64 inputs of moderate magnitude, avoids explicitly repeating K/V heads, and materializes full attention weights. It does not include learned projections, a batch dimension, KV caching, or performance benchmarks.
+
+[View the program](programs/018_grouped_query_attention/main.py).
+
+```text
+python programs/018_grouped_query_attention/main.py
+```
