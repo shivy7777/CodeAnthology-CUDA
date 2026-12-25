@@ -174,3 +174,13 @@ A Python program that splits preprojected query, key, and value matrices into he
 ```text
 python programs/016_multi_head_attention/main.py
 ```
+
+## Day 17: GPU attention with a KV cache
+
+A Python program that decodes one token at a time using a preallocated CuPy key/value cache. Each step appends the current key and value and attends only to the initialized prefix. It compares all decoded outputs against full NumPy causal attention and includes checks for cache contents, capacity, first-token behavior, and reset isolation. The demonstration uses finite float64 inputs of moderate magnitude and single-head, preprojected Q/K/V. It does not include learned projections, multiple heads, batching, or performance benchmarks; no speedup is claimed.
+
+[View the program](programs/017_kv_cache_attention/main.py).
+
+```text
+python programs/017_kv_cache_attention/main.py
+```
