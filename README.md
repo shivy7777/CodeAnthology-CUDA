@@ -194,3 +194,13 @@ A Python program that shares key/value heads across groups of query heads using 
 ```text
 python programs/018_grouped_query_attention/main.py
 ```
+
+## Day 19: GPU rotary positional embeddings
+
+A Python program that applies RoPE to adjacent feature pairs in query/key arrays using CuPy, with base 10000 and explicit absolute positions. It compares against a complex-number NumPy reference and includes checks for norm preservation, zero-position identity, inverse rotations, query/key dot-product invariance under a common position shift, and chunk offsets. Inputs are finite float64 arrays shaped `(heads, sequence, head_dim)` with even head dimensions and moderate position values. This program demonstrates the rotations only; it does not integrate an attention kernel, KV cache, or model-specific RoPE scaling.
+
+[View the program](programs/019_rotary_positional_embeddings/main.py).
+
+```text
+python programs/019_rotary_positional_embeddings/main.py
+```
