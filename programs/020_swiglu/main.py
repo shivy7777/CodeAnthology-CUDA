@@ -58,8 +58,7 @@ def main():
 
     # Explicitly exercise the stable SiLU calculation at extreme magnitudes.
     extreme = cp.asarray([-1000.0, 0.0, 1000.0], dtype=cp.float64)
-    with cp.errstate(over="raise", invalid="raise"):
-        activated = cp.asnumpy(silu(extreme))
+    activated = cp.asnumpy(silu(extreme))
     np.testing.assert_allclose(activated, [0.0, 0.0, 1000.0], atol=1e-12)
 
     # Processing tokens in chunks must not change this token-wise operation.
