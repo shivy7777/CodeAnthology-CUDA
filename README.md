@@ -204,3 +204,13 @@ A Python program that applies RoPE to adjacent feature pairs in query/key arrays
 ```text
 python programs/019_rotary_positional_embeddings/main.py
 ```
+
+## Day 20: GPU SwiGLU
+
+A Python program that computes a bias-free SwiGLU feed-forward operation as `(SiLU(X @ W_gate) * (X @ W_up)) @ W_down` using CuPy. It uses a stable sigmoid calculation, compares against a NumPy tanh-based reference, and includes checks for zero inputs/projections, extreme SiLU inputs, chunk consistency, and one token. The demonstration uses finite float64 inputs and random weights of moderate magnitude. It does not include training, fused kernels, or performance benchmarks.
+
+[View the program](programs/020_swiglu/main.py).
+
+```text
+python programs/020_swiglu/main.py
+```
