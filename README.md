@@ -214,3 +214,13 @@ A Python program that computes a bias-free SwiGLU feed-forward operation as `(Si
 ```text
 python programs/020_swiglu/main.py
 ```
+
+## Day 21: Fused SwiGLU CUDA kernel
+
+A Python program that uses CuPy `ElementwiseKernel` and a CUDA C operation to compute `SiLU(gate) * up` in one elementwise kernel. It compares against NumPy and unfused CuPy expressions and includes checks for zero inputs, extreme gates, a known value, strided views, transposes, and an odd element count. Inputs are matching, finite float64 GPU arrays with moderate product magnitudes. This fuses only activation and gating on already projected inputs; matrix multiplications remain outside this program. CUDA compilation occurs on first use. No performance benchmark or speedup claim is included.
+
+[View the program](programs/021_fused_swiglu/main.py).
+
+```text
+python programs/021_fused_swiglu/main.py
+```
