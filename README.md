@@ -224,3 +224,13 @@ A Python program that uses CuPy `ElementwiseKernel` and a CUDA C operation to co
 ```text
 python programs/021_fused_swiglu/main.py
 ```
+
+## Day 22: Fused residual and bias CUDA kernel
+
+A Python program that computes `X + residual + bias` using a CuPy `RawKernel` written in CUDA C. It introduces explicit blocks, threads, flat indexing, column-bias broadcasting, and a bounds check for partial blocks. It compares against NumPy and includes checks for an odd element count, one element, strided/transposed inputs, zero bias, bias-only output, and known values. Inputs are finite float32 arrays with moderate magnitudes; the wrapper makes contiguous copies of views when needed. CUDA compilation occurs on first use. No performance benchmark or speedup claim is included.
+
+[View the program](programs/022_fused_residual_bias/main.py).
+
+```text
+python programs/022_fused_residual_bias/main.py
+```
