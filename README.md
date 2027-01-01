@@ -234,3 +234,13 @@ A Python program that computes `X + residual + bias` using a CuPy `RawKernel` wr
 ```text
 python programs/022_fused_residual_bias/main.py
 ```
+
+## Day 23: Shared-memory CUDA row-sum reduction
+
+A Python program that sums matrix rows with a CuPy `RawKernel`, assigning one block of 256 threads per row. Each thread accumulates a strided portion, then shared memory and `__syncthreads()` combine partial sums in a reduction tree. Input is finite float32; accumulation and output use float64. It compares against NumPy and includes checks around block-size boundaries, strided/transposed inputs, zeros, constants, known values, and cancellation. The wrapper copies views to contiguous storage when needed. CUDA compilation occurs on first use. This is an educational reduction with no performance benchmark or speedup claim.
+
+[View the program](programs/023_shared_memory_row_sum/main.py).
+
+```text
+python programs/023_shared_memory_row_sum/main.py
+```
