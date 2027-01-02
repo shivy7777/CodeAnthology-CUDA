@@ -254,3 +254,46 @@ A Python program that finds each matrix row's maximum with a CuPy `RawKernel`, u
 ```text
 python programs/024_shared_memory_row_max/main.py
 ```
+
+## Automated tests
+
+Every program, including Day 8.5, is automatically discovered by pytest.
+New program folders are included without updating a test list.
+
+CPU source checks run on every push and pull request with Python 3.11 and 3.12.
+They compile all Python sources and check program coverage, numerical assertions,
+and README links. They do **not** execute CuPy or verify CUDA numerical results.
+
+```text
+python -m pip install -r requirements-test.txt
+python -m pytest -m "not gpu"
+```
+
+The real-GPU suite launches each program in a separate process with its existing
+NumPy comparisons and edge-case assertions enabled. CUDA launches are synchronous,
+each program has a 180-second timeout, and the test process synchronizes before
+success. Additional tests exercise custom reduction widths, shape/dtype rejection,
+and fused-kernel input preservation.
+
+On a machine with an NVIDIA GPU, a compatible driver, and a CUDA 12 toolkit
+(including the compiler/runtime libraries needed by CuPy):
+
+```text
+python -m pip install -r requirements-test.txt -r requirements-cuda12.txt
+python -m pytest -m gpu --require-cuda
+```
+
+Without CUDA, normal GPU tests are explicitly skipped. With `--require-cuda`,
+missing CuPy, a missing device, or CUDA initialization failure fails the suite
+instead. No NumPy replacement for CuPy is used.
+
+GitHub Actions also has an optional real-GPU job. It requires an already connected,
+trusted Linux x64 GPU runner labeled `cuda`, with CUDA 12 installed. From the
+Actions tab, select **Automated tests**, choose **Run workflow** on **main**, and
+enable **run_gpu**. This job only runs by manual dispatch on main; pull requests
+do not run code on that runner. No runner or cloud GPU is provisioned by this repo,
+and no laptop is automatically registered or used. Without a matching runner,
+the requested GPU job will queue rather than verify anything.
+
+CPU and GPU jobs upload separate JUnit result artifacts. A green CPU job or a
+skipped GPU job is not evidence that CUDA compilation or execution passed.
