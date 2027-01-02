@@ -244,3 +244,13 @@ A Python program that sums matrix rows with a CuPy `RawKernel`, assigning one bl
 ```text
 python programs/023_shared_memory_row_sum/main.py
 ```
+
+## Day 24: Shared-memory CUDA row-max reduction
+
+A Python program that finds each matrix row's maximum with a CuPy `RawKernel`, using one block of 256 threads per row, shared memory, and synchronized tree reduction. Threads initialize partial maxima to negative infinity so negative-only rows and idle threads are handled correctly. It compares exactly against NumPy and includes checks around block-size boundaries, maxima in the final column, strided/transposed inputs, constants, repeated maxima, and the lowest finite float32 value. Inputs must be nonempty, finite float32 matrices; NaN/infinity semantics are outside this demonstration. Views are copied to contiguous storage when needed. CUDA compilation occurs on first use. No performance benchmark or speedup claim is included.
+
+[View the program](programs/024_shared_memory_row_max/main.py).
+
+```text
+python programs/024_shared_memory_row_max/main.py
+```
